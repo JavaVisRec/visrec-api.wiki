@@ -4,6 +4,8 @@
 * [Overview](#Overview)
 * [Prerequisites](#Prerequisites)
   * [Quick Start](#Quick-Start)
+* [Build Process](#Build-Process)
+  * [Build File Configuration for Maven](#Build-File-Configuration-for-Maven)
 
 # Overview
 The VisRec API JSR #381 is a software development standard recognized by the Java Community Process (JCP) that simplifies and standardizes a set of APIs familiar to Java developers for classifying and recognizing objects in images using machine learning.
