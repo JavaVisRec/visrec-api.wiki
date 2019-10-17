@@ -1,4 +1,4 @@
-# Getting Started Guide
+# Visual Recognition (VisRec) JSR #381
 
 ## Table Of Contents
 * [Overview](#Overview)
