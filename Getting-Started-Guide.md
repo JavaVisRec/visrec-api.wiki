@@ -6,6 +6,14 @@
   * [Quick Start](#Quick-Start)
 * [Build Process](#Build-Process)
   * [Build File Configuration for Maven](#Build-File-Configuration-for-Maven)
+  * [Build File Configuration for Gradle](#Build-File-Configuration-for-Gradle)
+  * [Manual Dependency Access](#Manual-Dependency-Access)
+* [Exercises](#Exercises)
+  * [Exercise 1 - Hello World](#Exercise-1---Hello-World)
+  * [Exercise 2 - Simple Linear Regression](#Exercise-2---Simple-Linear-Regression)
+  * [Exercise 3 - Logistic Regression](#Exercise-3---Logistic-Regression)
+  * [Exercise 4 - Iris Flower Classification](#Exercise-4---Iris-Flower-Classification)
+  * [Exercise 5 - Handwritten Digit Recognition using the MNIST Data Set](#Exercise-5---Handwritten-Digit-Recognition-using-the-MNIST-Data-Set)
 
 # Overview
 The VisRec API JSR #381 is a software development standard recognized by the Java Community Process (JCP) that simplifies and standardizes a set of APIs familiar to Java developers for classifying and recognizing objects in images using machine learning.
@@ -206,3 +214,4 @@ Total Training Time: 714ms
 TODO
 
 ## Exercise 5 - Handwritten Digit Recognition using the MNIST Data Set
+TODO
