@@ -34,7 +34,7 @@ The easiest way to build the examples (or your own applications) is to include t
 In your pom.xml file, add the following dependencies to the `<dependencies />` section:
 
 ```
-…
+...
 <dependency>
    <groupId>javax.visrec</groupId>
    <artifactId>visrec-api</artifactId>
@@ -45,7 +45,164 @@ In your pom.xml file, add the following dependencies to the `<dependencies />` s
    <artifactId>visrec-ri</artifactId>
    <version>1.0-SNAPSHOT</version>
 </dependency>
-… 
+...
+```
+And add the Sonatype Snapshot repository to the `<repositories />` section:
+```
+...
+<repository>
+   <id>snapshots</id>
+   <url>https://oss.sonatype.org/content/groups/public/</url>
+   <snapshots>
+       <enabled>true</enabled>
+   </snapshots>
+   <releases>
+       <enabled>false</enabled>
+   </releases>
+</repository>
+...
+```
+## Build File Configuration for Gradle
+If you are using Gradle instead of Maven, here are the equivalent dependencies.
+
+## Manual Dependency Access
+If you are using Maven or Gradle, you can skip this section and go right to the Examples.  If you need to manually install the mandatory dependencies for VisRec, follow the instructions in this article on GitHub.   Essentially you need to clone four repos:
+
+* VisRec API
+* VisRec Reference Implementation (or another implementation)
+* Deep Netts Community Edition (or another ML engine)
+* Examples
+
+# Exercises
+All the exercises described here can also be found in the VisRec examples repository on GitHub: http://github.com/JavaVisRec/jsr381-examples. The first exercise “Hello World” ensures you have properly installed all the necessary dependencies and components.  The next two examples, “Simple Linear Regression” and “Logistic Regression”, cover fundamental ML concepts that are necessary for Java developers to understand. The general principles of linear regression and parameter tuning is applicable to all other ML algorithms. In order to understand and appreciate visual recognition applications (and ML in general), Java developers need to understand these basics.
+
+Experienced ML developers may want to skip the first few exercises and go directly to exercise 4 and 5 that specifically cover visual recognition in images.
+
+## Exercise 1 - Hello World
+This example is similar to [quick start](#Quick-Start) and will return the used implementation of the API.
+```
+...
+System.out.println("VisRec API (JSR 381) implementation: "
+                + ServiceProvider.current().getImplementationService().toString());
+...
 ```
 
+## Exercise 2 - Simple Linear Regression
+This example uses a [Swedish Auto Insurance Dataset](https://machinelearningmastery.com/standard-machine-learning-datasets/) to predict the total payment for all auto insurance claims (in thousands of Swedish Krona), given the total number of claims.
 
+After the application successfully runs, try changing the learning rate or maximum error parameters to see the impact to the result.
+
+Step 1.  Download the [normalized dataset](https://raw.githubusercontent.com/JavaVisRec/jsr381-examples/master/SwedenAutoInsurance.csv) that has been prepared in a CSV file and put it into the root directory of the project ([here](http://college.cengage.com/mathematics/brase/understandable_statistics/7e/students/datasets/slr/excel/slr06.xls) is the un-normalized dataset in .xlsx format).  Once the dataset has been put into the right directory, the dataset has to be read from the local filesystem and be loaded as a `DataSet` object:
+```
+...
+// Parameters to load the data set.
+String datasetFile = "SwedenAutoInsurance.csv";
+int inputsCount = 1;
+int outputsCount = 1;
+String delimiter = ",";
+
+// Create a DataSet object from the local CSV file
+DataSet dataSet = BasicDataSet.fromCSVFile(new File(datasetFile), inputsCount, outputsCount, delimiter);
+...
+```
+
+Step 2.  Create and train a model which uses the `Regressor` interface to be able to predict the next following outcome:
+```
+...
+// Build the model
+SimpleLinearRegression linReg = DeepNettsSimpleLinearRegression.builder()
+            .trainingSet(dataSet)
+            .learningRate(0.1f)
+            .maxError(0.01f)
+            .build();
+... 
+```
+
+Step 3.  Display some information about the trained model:
+```
+...
+float slope = linReg.getSlope();
+float intercept = linReg.getIntercept();
+System.out.println("Trained Model y = " + slope + " * x + " + intercept);
+...
+```
+
+Step 4.  Give the trained model some input and allow it to predict the outcome:
+```
+...
+float someInput = 0.10483871f;        // some arbitrary input
+Float prediction = linReg.predict(someInput);
+System.out.println("Predicted output for " + (someInput*124) + " is:" + (prediction*422.2));
+...
+```
+
+## Exercise 3 - Logistic Regression
+Step 1a. Download the dataset from the examples repository and place it directly on the execution path of Java: https://raw.githubusercontent.com/JavaVisRec/jsr381-examples/master/sonar.csv
+
+Step 1b. Load the dataset in CSV format from the file system:
+```
+...
+DataSet dataSet = 
+     BasicDataSet.fromCSVFile("sonar.csv", 60, 1, ",");
+...
+```
+
+Step 2. Create the logistic regressor based on the training set and parameters:
+```
+...
+LogisticRegression logReg  = DeepNettsLogisticRegression.builder()
+            .inputsNum(60)
+            .trainingSet(dataSet)
+            .learningRate(0.2f)
+            .maxError(0.03f)
+            .maxEpochs(500)
+            .build();
+...
+```
+
+Step 3. Prepare some input for the regressor:
+```
+...
+float[] someInput = new float[]{ 0.02f,0.0371f,0.0428f,0.0207f,0.0954f,0.0986f,0.1539f,0.1601f,0.3109f,0.2111f,0.1609f,0.1582f,0.2238f,
+0.0645f,0.066f,0.2273f,0.31f,0.2999f,0.5078f,0.4797f,0.5783f,0.5071f,0.4328f,0.555f,0.6711f,0.6415f, 0.7104f,0.808f,0.6791f,0.3857f,0.1307f,0.2604f,0.5121f,0.7547f,0.8537f,0.8507f,0.6692f,0.6097f,0.4943f,          0.2744f,0.051f,0.2834f,0.2825f,0.4256f,0.2641f,0.1386f,0.1051f,0.1343f,0.0383f,0.0324f,0.0232f,0.0027f, 0.0065f,0.0159f,0.0072f,0.0167f,0.018f,0.0084f,0.009f,0.0032f};
+...
+```
+
+Step 4. Classify with the regressor based on the input and print the results:
+```
+...
+Map<Boolean, Float> result = logReg.classify(someInput);
+System.out.println(result);
+...
+```
+
+The training output and results:
+```
+...
+------------------------------------------------------------------------
+TRAINING NEURAL NETWORK
+------------------------------------------------------------------------
+Epoch:1, Time:100ms, TrainError:0.08329139, TestError:0.0, TrainErrorChange:0.08329139, Accuracy: 0.5362319
+Epoch:2, Time:0ms, TrainError:0.14647661, TestError:0.0, TrainErrorChange:0.14647661, Accuracy: 0.5362319
+Epoch:3, Time:0ms, TrainError:0.14412558, TestError:0.0, TrainErrorChange:0.14412558, Accuracy: 0.5362319
+Epoch:4, Time:0ms, TrainError:0.14199357, TestError:0.0, TrainErrorChange:0.14199357, Accuracy: 0.5362319
+
+… many epochs suppressed ...
+
+Epoch:496, Time:0ms, TrainError:0.13132669, TestError:0.0, TrainErrorChange:0.13132669, Accuracy: 0.5555556
+Epoch:497, Time:0ms, TrainError:0.1313421, TestError:0.0, TrainErrorChange:0.1313421, Accuracy: 0.5555556
+Epoch:498, Time:0ms, TrainError:0.13135755, TestError:0.0, TrainErrorChange:0.13135755, Accuracy: 0.5555556
+Epoch:499, Time:0ms, TrainError:0.13137314, TestError:0.0, TrainErrorChange:0.13137314, Accuracy: 0.5555556
+Epoch:500, Time:0ms, TrainError:0.13138853, TestError:0.0, TrainErrorChange:0.13138853, Accuracy: 0.5555556
+
+TRAINING COMPLETED
+Total Training Time: 714ms
+------------------------------------------------------------------------
+{false=2.2679567E-4, true=0.9997732}
+...
+```
+
+## Exercise 4 - Iris Flower Classification
+TODO
+
+## Exercise 5 - Handwritten Digit Recognition using the MNIST Data Set
