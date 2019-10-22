@@ -8,12 +8,12 @@
   * [Build File Configuration for Maven](#Build-File-Configuration-for-Maven)
   * [Build File Configuration for Gradle](#Build-File-Configuration-for-Gradle)
   * [Manual Dependency Access](#Manual-Dependency-Access)
-* [Exercises](#Exercises)
-  * [Exercise 1 - Hello World](#Exercise-1---Hello-World)
-  * [Exercise 2 - Simple Linear Regression](#Exercise-2---Simple-Linear-Regression)
-  * [Exercise 3 - Logistic Regression](#Exercise-3---Logistic-Regression)
-  * [Exercise 4 - Iris Flower Classification](#Exercise-4---Iris-Flower-Classification)
-  * [Exercise 5 - Handwritten Digit Recognition using the MNIST Data Set](#Exercise-5---Handwritten-Digit-Recognition-using-the-MNIST-Data-Set)
+* [Examples](#Examples)
+  * [Example 1 - Hello World](#Example-1---Hello-World)
+  * [Example 2 - Simple Linear Regression](#Example-2---Simple-Linear-Regression)
+  * [Example 3 - Logistic Regression](#Example-3---Logistic-Regression)
+  * [Example 4 - Iris Flower Classification](#Example-4---Iris-Flower-Classification)
+  * [Example 5 - Handwritten Digit Recognition using the MNIST Data Set](#Example-5---Handwritten-Digit-Recognition-using-the-MNIST-Data-Set)
 
 # Overview
 The VisRec API JSR #381 is a software development standard recognized by the Java Community Process (JCP) that simplifies and standardizes a set of APIs familiar to Java developers for classifying and recognizing objects in images using machine learning.
@@ -84,11 +84,11 @@ If you are using Maven or Gradle, you can skip this section and go right to the 
 * Examples
 
 # Exercises
-All the exercises described here can also be found in the VisRec examples repository on GitHub: http://github.com/JavaVisRec/jsr381-examples. The first exercise “Hello World” ensures you have properly installed all the necessary dependencies and components.  The next two examples, “Simple Linear Regression” and “Logistic Regression”, cover fundamental ML concepts that are necessary for Java developers to understand. The general principles of linear regression and parameter tuning is applicable to all other ML algorithms. In order to understand and appreciate visual recognition applications (and ML in general), Java developers need to understand these basics.
+All the examples described here can also be found in the VisRec examples repository on GitHub: http://github.com/JavaVisRec/jsr381-examples. The first example “Hello World” ensures you have properly installed all the necessary dependencies and components.  The next two examples, “Simple Linear Regression” and “Logistic Regression”, cover fundamental ML concepts that are necessary for Java developers to understand. The general principles of linear regression and parameter tuning is applicable to all other ML algorithms. In order to understand and appreciate visual recognition applications (and ML in general), Java developers need to understand these basics.
 
-Experienced ML developers may want to skip the first few exercises and go directly to exercise 4 and 5 that specifically cover visual recognition in images.
+Experienced ML developers may want to skip the first few examples and go directly to exercise 4 and 5 that specifically cover visual recognition in images.
 
-## Exercise 1 - Hello World
+## Example 1 - Hello World
 This example is similar to [quick start](#Quick-Start) and will return the used implementation of the API.
 ```
 ...
@@ -97,7 +97,7 @@ System.out.println("VisRec API (JSR 381) implementation: "
 ...
 ```
 
-## Exercise 2 - Simple Linear Regression
+## Example 2 - Simple Linear Regression
 This example uses a [Swedish Auto Insurance Dataset](https://machinelearningmastery.com/standard-machine-learning-datasets/) to predict the total payment for all auto insurance claims (in thousands of Swedish Krona), given the total number of claims.
 
 After the application successfully runs, try changing the learning rate or maximum error parameters to see the impact to the result.
@@ -146,7 +146,7 @@ System.out.println("Predicted output for " + (someInput*124) + " is:" + (predict
 ...
 ```
 
-## Exercise 3 - Logistic Regression
+## Example 3 - Logistic Regression
 Step 1a. Download the dataset from the examples repository and place it directly on the execution path of Java: https://raw.githubusercontent.com/JavaVisRec/jsr381-examples/master/sonar.csv
 
 Step 1b. Load the dataset in CSV format from the file system:
@@ -212,8 +212,8 @@ Total Training Time: 714ms
 ...
 ```
 
-## Exercise 4 - Iris Flower Classification
+## Example 4 - Iris Flower Classification
 TODO
 
-## Exercise 5 - Handwritten Digit Recognition using the MNIST Data Set
+## Example 5 - Handwritten Digit Recognition using the MNIST Data Set
 TODO
