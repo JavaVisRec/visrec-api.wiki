@@ -63,6 +63,7 @@ And add the Sonatype Snapshot repository to the `<repositories />` section:
    <url>https://oss.sonatype.org/content/groups/public/</url>
    <snapshots>
        <enabled>true</enabled>
+       <updatePolicy>always<updatePolicy/>
    </snapshots>
    <releases>
        <enabled>false</enabled>
