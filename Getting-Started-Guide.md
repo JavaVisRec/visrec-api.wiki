@@ -84,7 +84,7 @@ If you are using Maven or Gradle, you can skip this section and go right to the 
 * Deep Netts Community Edition (or another ML engine)
 * Examples
 
-# Exercises
+# Examples
 All the examples described here can also be found in the VisRec examples repository on GitHub: http://github.com/JavaVisRec/jsr381-examples. The first example “Hello World” ensures you have properly installed all the necessary dependencies and components.  The next two examples, “Simple Linear Regression” and “Logistic Regression”, cover fundamental ML concepts that are necessary for Java developers to understand. The general principles of linear regression and parameter tuning is applicable to all other ML algorithms. In order to understand and appreciate visual recognition applications (and ML in general), Java developers need to understand these basics.
 
 Experienced ML developers may want to skip the first few examples and go directly to exercise 4 and 5 that specifically cover visual recognition in images.
