@@ -214,7 +214,11 @@ Total Training Time: 714ms
 ```
 
 ## Example 4 - Iris Flower Classification
-TODO
+The Iris Flower Classification has a more complicated dataset. In order to run this example, please checkout the examples repository as described in [Quick Start](#Quick-Start).    
+
+Then use Maven to run the example: `mvn exec:java -Dexec.mainClass=jsr381.example.IrisFlowersClassificationExample`
 
 ## Example 5 - Handwritten Digit Recognition using the MNIST Data Set
-TODO
+Like the Iris Flower Classification, this example has an even more complicated dataset which is also downloaded from another repository on runtime. In order to run this example, please checkout the examples repository as described in [Quick Start](#Quick-Start).    
+
+Then use Maven to run the example: `mvn exec:java -Dexec.mainClass=jsr381.example.MnistDemo`
