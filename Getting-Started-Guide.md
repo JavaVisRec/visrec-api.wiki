@@ -72,9 +72,28 @@ And add the Sonatype Snapshot repository to the `<repositories />` section:
 ...
 ```
 ## Build File Configuration for Gradle
-If you are using Gradle instead of Maven, here are the equivalent dependencies.
-
-TODO
+If you are using Gradle instead of Maven, here are the equivalent dependencies:
+```
+...
+dependencies {
+    implementation 'javax.visrec:visrec-api:1.0-SNAPSHOT'
+    implementation 'javax.visrec:visrec-ri:1.0-SNAPSHOT'
+}
+...
+```
+And add Sonatype Snapshot repository:
+```
+...
+repositories {
+    maven {
+        url "https://oss.sonatype.org/content/groups/public/"
+        mavenContent {
+            snapshotsOnly()
+        }
+    }
+}
+...
+```
 
 ## Manual Dependency Access
 If you are using Maven or Gradle, you can skip this section and go right to the Examples.  If you need to manually install the mandatory dependencies for VisRec, follow the instructions in this article on GitHub.   Essentially you need to clone four repos:
