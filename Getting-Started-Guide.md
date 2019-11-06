@@ -14,6 +14,7 @@
   * [Example 3 - Logistic Regression](#Example-3---Logistic-Regression)
   * [Example 4 - Iris Flower Classification](#Example-4---Iris-Flower-Classification)
   * [Example 5 - Handwritten Digit Recognition using the MNIST Data Set](#Example-5---Handwritten-Digit-Recognition-using-the-MNIST-Data-Set)
+* [Using VisRec API](#Using-VisRec-API)
 
 # Overview
 The VisRec API JSR #381 is a software development standard recognized by the Java Community Process (JCP) that simplifies and standardizes a set of APIs familiar to Java developers for classifying and recognizing objects in images using machine learning.
@@ -247,3 +248,20 @@ Then use Maven to run the example:
 ```
 mvn exec:java -Dexec.mainClass=jsr381.example.MnistDemo
 ```
+
+# Using VisRec API
+When you build applications using VisRec JSR 381, you need 4 primary components:
+
+![VisRec Application Stack](https://i.imgur.com/8KSwfZ9.png?2)
+
+* **Application**    
+This is the code of your application.  Normally, this code is the responsibility of the application developer.  For the purposes of this document, we will be using the VisRec examples described in this document.
+
+* **VisRec API**    
+The VisRec API is the OSS at the heart of the VisRec JSR.  This software specifically provides the interface functionality described in the VisRec design document.
+
+* **VisRec Implementation**    
+The OSS RI is one of several possible implementations that provides a layer from the VisRec API to the underlying AI/ML engine.  With the help of the open-source community, we expect many implementations, e.g., VisRec/TensorFlow, VisRec/DeepNetts, VisRec/Watson, etc.  As with all JSRs, a pre-built Reference Implementation (RI) is provided as a convenience for developers.
+
+* **AI/ML Engine**    
+This software provides important AI/ML functionality for a particular VisRec API implementation.  This low-level engine could be either OSS or closed.  The code in this layer is not the responsibility of this JSR.  There are many AI/ML engines available: e.g., TensorFlow, CNTK, DeepNetts, Watson, DL4J, etc.  It is necessary to use the specific associated AI/ML engine for the particular implementation. The examples in this document will use the DeepNetts Community Edition as the foundational AI/ML implementation. 
