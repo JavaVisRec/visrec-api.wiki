@@ -108,7 +108,7 @@ If you are using Maven or Gradle, you can skip this section and go right to the 
 
 ## Source Code Repositories
 
-* Specification
+* API Specification
 https://github.com/JavaVisRec/visrec-api
 
 * Reference implementation
