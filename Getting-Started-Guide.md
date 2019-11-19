@@ -261,6 +261,8 @@ Then use Maven to run the example:
 ```
 mvn exec:java -Dexec.mainClass=jsr381.example.MnistDemo
 ```
+Full source code for this example is available at https://github.com/JavaVisRec/jsr381-examples/blob/master/src/main/java/jsr381/example/MnistExample.java
+
 
 # Using VisRec API
 When you build applications using VisRec JSR 381, you need 4 primary components:
