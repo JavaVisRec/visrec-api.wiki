@@ -253,6 +253,8 @@ Then use Maven to run the example:
 ```
 mvn exec:java -Dexec.mainClass=jsr381.example.IrisFlowersClassificationExample
 ```
+Source code for this example is available at https://github.com/JavaVisRec/jsr381-examples/blob/master/src/main/java/jsr381/example/IrisFlowersClassificationExample.java
+
 
 ## Example 5 - Handwritten Digit Recognition using the MNIST Data Set
 Like the Iris Flower Classification, this example has an even more complicated dataset which is also downloaded from another repository on runtime. In order to run this example, please checkout the examples repository as described in [Quick Start](#Quick-Start).    
