@@ -8,6 +8,7 @@
   * [Build File Configuration for Maven](#Build-File-Configuration-for-Maven)
   * [Build File Configuration for Gradle](#Build-File-Configuration-for-Gradle)
   * [Manual Dependency Access](#Manual-Dependency-Access)
+  * [Source Code Repositories](#Source-Code-Repositories)
 * [Examples](#Examples)
   * [Example 1 - Hello World](#Example-1---Hello-World)
   * [Example 2 - Simple Linear Regression](#Example-2---Simple-Linear-Regression)
@@ -15,6 +16,7 @@
   * [Example 4 - Iris Flower Classification](#Example-4---Iris-Flower-Classification)
   * [Example 5 - Handwritten Digit Recognition using the MNIST Data Set](#Example-5---Handwritten-Digit-Recognition-using-the-MNIST-Data-Set)
 * [Using VisRec API](#Using-VisRec-API)
+
 
 # Overview
 The VisRec API JSR #381 is a software development standard recognized by the Java Community Process (JCP) that simplifies and standardizes a set of APIs familiar to Java developers for classifying and recognizing objects in images using machine learning.
@@ -103,6 +105,17 @@ If you are using Maven or Gradle, you can skip this section and go right to the 
 * VisRec Reference Implementation (or another implementation)
 * Deep Netts Community Edition (or another ML engine)
 * Examples
+
+## Source Code Repositories
+
+Specification
+https://github.com/JavaVisRec/visrec-api
+
+Reference implementation
+https://github.com/JavaVisRec/visrec-ri/
+
+Examples
+https://github.com/JavaVisRec/jsr381-examples
 
 # Examples
 All the examples described here can also be found in the VisRec examples repository on GitHub: http://github.com/JavaVisRec/jsr381-examples. The first example “Hello World” ensures you have properly installed all the necessary dependencies and components.  The next two examples, “Simple Linear Regression” and “Logistic Regression”, cover fundamental ML concepts that are necessary for Java developers to understand. The general principles of linear regression and parameter tuning is applicable to all other ML algorithms. In order to understand and appreciate visual recognition applications (and ML in general), Java developers need to understand these basics.
