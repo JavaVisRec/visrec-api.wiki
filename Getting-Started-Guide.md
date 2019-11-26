@@ -16,6 +16,7 @@
   * [Example 4 - Iris Flower Classification](#Example-4---Iris-Flower-Classification)
   * [Example 5 - Handwritten Digit Recognition using the MNIST Data Set](#Example-5---Handwritten-Digit-Recognition-using-the-MNIST-Data-Set)
 * [Using VisRec API](#Using-VisRec-API)
+* [Benefits]
 * [Implementors Guidelines](#Implementors-Guidelines)
 
 
