@@ -285,3 +285,9 @@ The OSS RI is one of several possible implementations that provides a layer from
 
 * **AI/ML Engine**    
 This software provides important AI/ML functionality for a particular VisRec API implementation.  This low-level engine could be either OSS or closed.  The code in this layer is not the responsibility of this JSR.  There are many AI/ML engines available: e.g., TensorFlow, CNTK, DeepNetts, Watson, DL4J, etc.  It is necessary to use the specific associated AI/ML engine for the particular implementation. The examples in this document will use the DeepNetts Community Edition as the foundational AI/ML implementation. 
+
+# Implementors Guidelines
+
+* Implement dataset
+* Implement Classifier or Regressor interface
+* Provide static builder() method that returns corresponding Builder object for building the machine learning model
