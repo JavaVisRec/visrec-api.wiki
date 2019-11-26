@@ -195,7 +195,7 @@ DataSet dataSet =
 Step 2. Create the logistic regressor based on the training set and parameters:
 ```
 ...
-LogisticRegression logReg  = DeepNettsLogisticRegression.builder()
+LogisticRegression logReg  = LogisticRegressionNetwork.builder()
             .inputsNum(60)
             .trainingSet(dataSet)
             .learningRate(0.2f)
