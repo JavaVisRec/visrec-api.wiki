@@ -155,7 +155,7 @@ Step 2.  Create and train a model which uses the `Regressor` interface to be abl
 ```
 ...
 // Build the model
-SimpleLinearRegression linReg = DeepNettsSimpleLinearRegression.builder()
+SimpleLinearRegression linReg = SimpleLinearRegressionNetwork.builder()
             .trainingSet(dataSet)
             .learningRate(0.1f)
             .maxError(0.01f)
