@@ -288,6 +288,6 @@ This software provides important AI/ML functionality for a particular VisRec API
 
 # Implementors Guidelines
 
-* Implement dataset
+* Provide an implementation of DataSet interface for your data set class
 * Implement Classifier or Regressor interface
 * Provide static builder() method that returns corresponding Builder object for building the machine learning model
