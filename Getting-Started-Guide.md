@@ -146,14 +146,14 @@ The data set contains two value per row: number of claims and total payment for 
 DataSet dataSet = DataSetExamples.getSwedishAutoInsuranceDataSet();
 ```
 
-**Step 2.**  Create and train a model which uses the `Regressor` interface to be able to predict the next following outcome:
+**Step 2.**  Build a model using builder from SimpleLinearRegressionNetwork which creates a simple feed forward neural network that performs simple linear regression, and implements SimpleLinearRegression interface.
 ```
 // Build the model
 SimpleLinearRegression linReg = SimpleLinearRegressionNetwork.builder()
-            .trainingSet(dataSet)
-            .learningRate(0.1f)
-            .maxError(0.01f)
-            .build();
+                                                             .trainingSet(dataSet)
+                                                             .learningRate(0.1f)
+                                                             .maxError(0.01f)
+                                                             .build();
 ```
 
 **Step 3.**  Display information about the trained model:
