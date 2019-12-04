@@ -140,10 +140,12 @@ This example uses a [Swedish Auto Insurance Dataset](http://college.cengage.com/
 
 After the application successfully runs, try changing the learning rate or maximum error parameters to see the impact to the result.
 
-**Step 1.**  Download the [normalized dataset](https://raw.githubusercontent.com/JavaVisRec/jsr381-examples/master/SwedenAutoInsurance.csv) that has been prepared in a CSV file and put it into the root directory of the project ([here](http://college.cengage.com/mathematics/brase/understandable_statistics/7e/students/datasets/slr/excel/slr06.xls) is the un-normalized dataset in .xlsx format).  Once the dataset has been put into the right directory, the dataset has to be read from the local filesystem and be loaded as a `DataSet` object:
+**Step 1.**  Get the prepared instance of data set from the library of datasets included for testing purposes.
+The data set contains two value per row, ...
+You can also Download the [normalized dataset](https://raw.githubusercontent.com/JavaVisRec/jsr381-examples/master/SwedenAutoInsurance.csv) that has been prepared in a CSV file and put it into the root directory of the project ([here](http://college.cengage.com/mathematics/brase/understandable_statistics/7e/students/datasets/slr/excel/slr06.xls) is the un-normalized dataset in .xlsx format).:
 ```
 ...
-// Get data set from library of data set examples
+// Get data set from the library of data set examples
 DataSet dataSet = DataSetExamples.getSwedishAutoInsuranceDataSet();
 ...
 ```
