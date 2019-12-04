@@ -177,6 +177,8 @@ Float prediction = linReg.predict(someInput);
 System.out.println("Predicted output for " + (someInput*124) + " is:" + (prediction*422.2));
 ...
 ```
+Full source code of this example is available at 
+https://github.com/JavaVisRec/jsr381-examples/blob/master/src/main/java/jsr381/example/SimpleLinearRegressionExample.java
 
 ## Example 3 - Logistic Regression
 Step 1a. Download the dataset from the examples repository and place it directly on the execution path of Java: https://raw.githubusercontent.com/JavaVisRec/jsr381-examples/master/sonar.csv
