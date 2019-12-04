@@ -134,7 +134,7 @@ System.out.println("VisRec API (JSR 381) implementation: "
 ```
 
 ## Example 2 - Simple Linear Regression
-Simple Linear Regression is a basic machine learning algorithm, that can be used to estimate the relationship between two values, assuming that the relationship can roughly be approximated by a straight line (basically that it changes uniformly). Once the model is built, you can use it to estimate the dependent variable for some given value of the input variable.
+Simple Linear Regression is a basic machine learning algorithm, that can be used to estimate the relationship between two values, assuming that the relationship can roughly be approximated by a straight line - a linear function. Once the model is built, you can use it to estimate the dependent variable for some given value of the input variable.
 
 This example uses a [Swedish Auto Insurance Dataset](http://college.cengage.com/mathematics/brase/understandable_statistics/7e/students/datasets/slr/frames/slr06.html) to predict the total payment for all auto insurance claims (in thousands of Swedish Krona), given the total number of claims.
 
