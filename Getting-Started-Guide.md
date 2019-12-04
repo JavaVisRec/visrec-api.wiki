@@ -156,6 +156,9 @@ SimpleLinearRegression linReg = SimpleLinearRegressionNetwork.builder()
                                                              .build();
 ```
 
+Model building is an iterative procedure in which estimation error is lowered with each iteration.
+Max error setting determines minimum acceptable error while learning rate setting determines the step size for a change of model's internal parameters.
+
 **Step 3.**  Display information about the trained model:
 ```
 float slope = linReg.getSlope();
