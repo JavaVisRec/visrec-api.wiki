@@ -143,14 +143,8 @@ After the application successfully runs, try changing the learning rate or maxim
 **Step 1.**  Download the [normalized dataset](https://raw.githubusercontent.com/JavaVisRec/jsr381-examples/master/SwedenAutoInsurance.csv) that has been prepared in a CSV file and put it into the root directory of the project ([here](http://college.cengage.com/mathematics/brase/understandable_statistics/7e/students/datasets/slr/excel/slr06.xls) is the un-normalized dataset in .xlsx format).  Once the dataset has been put into the right directory, the dataset has to be read from the local filesystem and be loaded as a `DataSet` object:
 ```
 ...
-// Parameters to load the data set.
-String datasetFile = "SwedenAutoInsurance.csv";
-int inputsCount = 1;
-int outputsCount = 1;
-String delimiter = ",";
-
-// Create a DataSet object from the local CSV file
-DataSet dataSet = BasicDataSet.fromCSVFile(new File(datasetFile), inputsCount, outputsCount, delimiter);
+// Get data set from library of data set examples
+DataSet dataSet = DataSetExamples.getSwedishAutoInsuranceDataSet();
 ...
 ```
 
