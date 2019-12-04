@@ -127,10 +127,8 @@ Experienced ML developers may want to skip the first few examples and go directl
 ## Example 1 - Hello World
 Running this example will return the used implementation of the API, and will confirm that you have everything that you need to run VisRec examples.
 ```
-...
 System.out.println("VisRec API (JSR 381) implementation: "
                 + ServiceProvider.current().getImplementationService().toString());
-...
 ```
 
 ## Example 2 - Simple Linear Regression
@@ -144,40 +142,34 @@ After the application successfully runs, try changing the learning rate or maxim
 The data set contains two value per row: number of claims and total payment for all the claims.
 
 ```
-...
 // Get data set from the library of data set examples
 DataSet dataSet = DataSetExamples.getSwedishAutoInsuranceDataSet();
-...
 ```
 
 **Step 2.**  Create and train a model which uses the `Regressor` interface to be able to predict the next following outcome:
 ```
-...
 // Build the model
 SimpleLinearRegression linReg = SimpleLinearRegressionNetwork.builder()
             .trainingSet(dataSet)
             .learningRate(0.1f)
             .maxError(0.01f)
             .build();
-... 
 ```
 
 **Step 3.**  Display information about the trained model:
 ```
-...
 float slope = linReg.getSlope();
 float intercept = linReg.getIntercept();
 System.out.println("Trained Model y = " + slope + " * x + " + intercept);
-...
 ```
 
 **Step 4.**  Give the trained model some input and allow it to predict the outcome:
 ```
-...
+
 float someInput = 0.10483871f;        // some arbitrary input
 Float prediction = linReg.predict(someInput);
 System.out.println("Predicted output for " + (someInput*124) + " is:" + (prediction*422.2));
-...
+
 ```
 Full source code of this example is available at 
 https://github.com/JavaVisRec/jsr381-examples/blob/master/src/main/java/jsr381/example/SimpleLinearRegressionExample.java
