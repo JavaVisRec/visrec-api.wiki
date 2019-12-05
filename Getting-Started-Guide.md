@@ -125,7 +125,7 @@ All the examples described here can also be found in the VisRec examples reposit
 Experienced ML developers may want to skip the first few examples and go directly to exercise 5 that specifically covers image classification.
 
 ## Example 1 - Hello World
-Running this example will return the used implementation of the API, and will confirm that you have everything that you need to run VisRec examples.
+Running this example will return the used implementation of the API, and will confirm that you have everything that you need to run the following VisRec examples.
 ```
 System.out.println("VisRec API (JSR 381) implementation: "
                 + ServiceProvider.current().getImplementationService().toString());
