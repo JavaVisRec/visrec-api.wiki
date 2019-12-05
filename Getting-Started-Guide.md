@@ -158,7 +158,7 @@ SimpleLinearRegression linReg = SimpleLinearRegressionNetwork.builder()
 ```
 
 Model building is an iterative procedure in which estimation error is lowered with each iteration.
-Max error setting determines minimum acceptable error while learning rate setting determines the step size for a change of model's internal parameters.
+Max error setting determines minimum acceptable error while learning rate setting determines the step size for a change of model's internal parameters. Simple Linear Regression introduces this iterative error minimization procedure for a given data set, which is a base for more advanced algorithms in the VisRec API.
 
 **Step 3.**  Display information about the trained model:
 ```
@@ -166,6 +166,9 @@ float slope = linReg.getSlope();
 float intercept = linReg.getIntercept();
 System.out.println("Trained Model y = " + slope + " * x + " + intercept);
 ```
+The internal formula of linear regression is straight line which has mathematical formula  y = slope * x + intercept
+The parameters determine how line is positioned, where intercept is a cut on y-axis and slope determines an angle between
+line and x-axis.  
 
 **Step 4.**  Give the trained model some input and allow it to predict the outcome:
 ```
@@ -175,6 +178,8 @@ Float prediction = linReg.predict(someInput);
 System.out.println("Predicted output for " + (someInput*124) + " is:" + (prediction*422.2));
 
 ```
+Note that the input and output are multiplied with some values in order to get the final result since all the values in the data set are scaled when prepared for training.
+
 Full source code of this example is [**available here**](https://github.com/JavaVisRec/jsr381-examples/blob/master/src/main/java/jsr381/example/SimpleLinearRegressionExample.java)
 
 ## Example 3 - Logistic Regression
