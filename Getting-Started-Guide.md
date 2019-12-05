@@ -132,7 +132,9 @@ System.out.println("VisRec API (JSR 381) implementation: "
 ```
 
 ## Example 2 - Simple Linear Regression
-Simple Linear Regression is a basic machine learning algorithm based on statistical method, that can be used to estimate the relationship between two values, assuming that the relationship can roughly be approximated by a straight line - a linear function. Once the model is built, you can use it to estimate the dependent variable for some given value of the input variable. For more theory see [Simple Linear Regression on Wikipedia](https://en.wikipedia.org/wiki/Simple_linear_regression)
+Simple Linear Regression is a basic machine learning algorithm based on a statistical method, that can be used to estimate the relationship between two values, assuming that the relationship can roughly be approximated by a straight line - a linear function. Once the model is built, you can use it to estimate the dependent variable for some given value of the input variable.
+
+Simple Linear Regression introduces a basic iterative error minimization procedure for a given data set, which is a base for more advanced algorithms in the VisRec API. For more theory see [Simple Linear Regression on Wikipedia](https://en.wikipedia.org/wiki/Simple_linear_regression)
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Linear_regression.svg/2560px-Linear_regression.svg.png)
 
 This example uses a [Swedish Auto Insurance Dataset](http://college.cengage.com/mathematics/brase/understandable_statistics/7e/students/datasets/slr/frames/slr06.html) to predict the total payment for all auto insurance claims (in thousands of Swedish Krona), given the total number of claims.
@@ -158,7 +160,7 @@ SimpleLinearRegression linReg = SimpleLinearRegressionNetwork.builder()
 ```
 
 Model building is an iterative procedure in which estimation error is lowered with each iteration.
-Max error setting determines minimum acceptable error while learning rate setting determines the step size for a change of model's internal parameters. Simple Linear Regression introduces this iterative error minimization procedure for a given data set, which is a base for more advanced algorithms in the VisRec API.
+Max error setting determines minimum acceptable error while learning rate setting determines the step size for a change of model's internal parameters. 
 
 **Step 3.**  Display information about the trained model:
 ```
