@@ -185,7 +185,10 @@ Note that the input and output are multiplied with some values in order to get t
 Full source code of this example is [**available here**](https://github.com/JavaVisRec/jsr381-examples/blob/master/src/main/java/jsr381/example/SimpleLinearRegressionExample.java)
 
 ## Example 3 - Logistic Regression
-Logistic regression is a basic binary classification algorithm, which can learn to assign an input to one of two possible categories/classes (typically YES/NO kind of tasks). Moreover, it gives a probability that some input belongs to some category. 
+Logistic regression is a basic binary classification algorithm, which can learn to assign an input to one of two possible categories/classes (typically YES/NO kind of tasks). Moreover, it gives a probability that some input belongs to some category. For more see [Logistic Regression at Wikipedia](https://en.wikipedia.org/wiki/Logistic_regression)
+
+![](https://upload.wikimedia.org/wikipedia/commons/6/6d/Exam_pass_logistic_curve.jpeg)
+
 This example will show how to train a simple neural network that performs logistic regression for 60 inputs, for classifying sonar signals in order to detect mines.
 Sonar data set contains patterns obtained by bouncing sonar signals from mines and rocks, with corresponding classification [See more about the original dataset here](https://archive.ics.uci.edu/ml/datasets/Connectionist+Bench+(Sonar,+Mines+vs.+Rocks))
 
