@@ -185,8 +185,8 @@ Note that the input and output are multiplied with some values in order to get t
 Full source code of this example is [**available here**](https://github.com/JavaVisRec/jsr381-examples/blob/master/src/main/java/jsr381/example/SimpleLinearRegressionExample.java)
 
 ## Example 3 - Logistic Regression
-Logistic regression is a basic binary classification algorithm, which can learn to assign an input to one of two possible categories/classes (typically YES/NO kind of tasks). Moreover, it gives a probability that some input belongs to some category. 
-A nice picture from [this article by Suresh](https://medium.com/@hpsuresh12345/logistic-regression-60694a973bee) explains why linear regression can't be used for this type of problems, and how logistic regression solves it by using so-called sigmoid (s-shaped) function. Logistic regression tweaks the function's parameters in order to fit given data. For more theory see [Logistic Regression at Wikipedia](https://en.wikipedia.org/wiki/Logistic_regression) or [this post](https://medium.com/@hpsuresh12345/logistic-regression-60694a973bee)
+Logistic regression is a basic binary classification algorithm, which can learn to assign an input to one of two possible categories/classes (typically YES/NO kind of tasks). Moreover, it gives a probability that some input belongs to specific category. 
+A nice picture below, from [this article by Suresh](https://medium.com/@hpsuresh12345/logistic-regression-60694a973bee) explains why linear regression can't be used for this type of problems, and how logistic regression solves it by using so-called sigmoid (s-shaped) function. Logistic regression tweaks this function's parameters in order to fit given data. For more theory see [Logistic Regression at Wikipedia](https://en.wikipedia.org/wiki/Logistic_regression) or [this post](https://medium.com/@hpsuresh12345/logistic-regression-60694a973bee)
 
 ![](https://miro.medium.com/max/1587/1*Vd9ZTC1zWJPtV7iXPMJk1Q.png)
 
