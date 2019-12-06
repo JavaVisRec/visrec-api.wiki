@@ -185,26 +185,26 @@ Note that the input and output are multiplied with some values in order to get t
 Full source code of this example is [**available here**](https://github.com/JavaVisRec/jsr381-examples/blob/master/src/main/java/jsr381/example/SimpleLinearRegressionExample.java)
 
 ## Example 3 - Logistic Regression
-Step 1a. Download the dataset from the examples repository and place it directly on the execution path of Java: https://raw.githubusercontent.com/JavaVisRec/jsr381-examples/master/sonar.csv
+Logistic regression is a basic binary classification algorithm, which can learn to assign an input to one of two possible categories/classes (typically YES/NO kind of tasks). Moreover, it gives a probability that some input belongs to some category. 
+This example will show how to train a simple neural network that performs logistic regression for 60 inputs, for classifying sonar signals in order to detect mines.
+Sonar data set contains patterns obtained by bouncing sonar signals from mines and rocks, with corresponding classification [See more about the original dataset here](https://archive.ics.uci.edu/ml/datasets/Connectionist+Bench+(Sonar,+Mines+vs.+Rocks))
 
-Step 1b. Load the dataset in CSV format from the file system:
+Step 1. Get sonar data set from example dataset library
+
 ```
-...
-DataSet dataSet = 
-     BasicDataSet.fromCSVFile("sonar.csv", 60, 1, ",");
-...
+        DataSet dataSet = DataSetExamples.getSonarDataSet();
 ```
 
 Step 2. Create the logistic regressor based on the training set and parameters:
 ```
 ...
-LogisticRegression logReg  = LogisticRegressionNetwork.builder()
-            .inputsNum(60)
-            .trainingSet(dataSet)
-            .learningRate(0.2f)
-            .maxError(0.03f)
-            .maxEpochs(500)
-            .build();
+        LogisticRegression<FeedForwardNetwork> logReg = LogisticRegressionNetwork.builder()
+                                                                .inputsNum(60)
+                                                                .trainingSet(dataSet)
+                                                                .learningRate(0.01f)
+                                                                .maxError(0.03f)
+                                                                .maxEpochs(1500)
+                                                                .build();
 ...
 ```
 
