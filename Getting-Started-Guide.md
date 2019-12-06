@@ -186,7 +186,7 @@ Full source code of this example is [**available here**](https://github.com/Java
 
 ## Example 3 - Logistic Regression
 Logistic regression is a basic binary classification algorithm, which can learn to assign an input to one of two possible categories/classes (typically YES/NO kind of tasks). Moreover, it gives a probability that some input belongs to some category. 
-A nice picture from [this article by Suresh](https://medium.com/@hpsuresh12345/logistic-regression-60694a973bee) nicely explains why linear regression cant be used for this type of problems, and how logistic regression solces it by using so called sigmoid (s-shaped) function. For more theory see [Logistic Regression at Wikipedia](https://en.wikipedia.org/wiki/Logistic_regression) or [this post](https://medium.com/@hpsuresh12345/logistic-regression-60694a973bee)
+A nice picture from [this article by Suresh](https://medium.com/@hpsuresh12345/logistic-regression-60694a973bee) explains why linear regression can't be used for this type of problems, and how logistic regression solves it by using so-called sigmoid (s-shaped) function. Logistic regression tweaks the function's parameters in order to fit given data. For more theory see [Logistic Regression at Wikipedia](https://en.wikipedia.org/wiki/Logistic_regression) or [this post](https://medium.com/@hpsuresh12345/logistic-regression-60694a973bee)
 
 ![](https://miro.medium.com/max/1587/1*Vd9ZTC1zWJPtV7iXPMJk1Q.png)
 
