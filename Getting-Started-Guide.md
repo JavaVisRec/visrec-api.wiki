@@ -132,16 +132,17 @@ System.out.println("VisRec API (JSR 381) implementation: "
 ```
 
 ## Example 2 - Simple Linear Regression
-Simple Linear Regression is a basic machine learning algorithm based on a statistical method, that can be used to estimate the relationship between two values, assuming that the relationship can roughly be approximated by a straight line - a linear function. Once the model is built, you can use it to estimate the dependent variable for some given value of the input variable.
+Simple Linear Regression is a basic machine learning algorithm. It is based on a statistical method, that can be used to estimate the relationship between two values, assuming that the relationship can roughly be approximated by a straight line - a linear function. Once the model is built, you can use it to estimate the dependent variable for a given value for the input variable.
 
-Simple Linear Regression introduces a basic iterative error minimization procedure for a given data set, which is a base for more advanced algorithms in the VisRec API. For more theory see [Simple Linear Regression on Wikipedia](https://en.wikipedia.org/wiki/Simple_linear_regression)
+Simple Linear Regression introduces a basic iterative error minimization procedure for a given data set. This is the basis for more advanced algorithms in the VisRec API. For more theory see [Simple Linear Regression on Wikipedia](https://en.wikipedia.org/wiki/Simple_linear_regression)
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Linear_regression.svg/2560px-Linear_regression.svg.png)
 
-This example uses a [Swedish Auto Insurance Dataset](http://college.cengage.com/mathematics/brase/understandable_statistics/7e/students/datasets/slr/frames/slr06.html) to predict the total payment for all auto insurance claims (in thousands of Swedish Krona), given the total number of claims.
+Example 2 uses a [Swedish Auto Insurance Dataset](http://college.cengage.com/mathematics/brase/understandable_statistics/7e/students/datasets/slr/frames/slr06.html) to predict the total payment for all auto insurance claims (in thousands of Swedish Krona), given the total number of claims.
 
-After the application successfully runs, try changing the learning rate or maximum error parameters to see the impact to the result.
+After Example 2 successfully runs, try changing the learning rate or maximum error parameters to see the impact on the result.
 
-**Step 1.**  Get the prepared instance of data set from the library of datasets included for testing purposes.
+**STEP 1.**  SELECT DATA SET
+Get the prepared instance of data set from the library of datasets included for testing purposes.
 The data set contains two value per row: number of claims and total payment for all the claims.
 
 ```
@@ -149,7 +150,8 @@ The data set contains two value per row: number of claims and total payment for 
 DataSet dataSet = DataSetExamples.getSwedishAutoInsuranceDataSet();
 ```
 
-**Step 2.**  Build a model using builder from SimpleLinearRegressionNetwork which creates a simple feed forward neural network that performs simple linear regression, and implements SimpleLinearRegression interface.
+**Step 2.**  BUILD THE MODEL
+Build a machine learning model using builder from SimpleLinearRegressionNetwork. This will create a simple feed forward neural network that performs simple linear regression. It also implements the SimpleLinearRegression interface.
 ```
 // Build the model
 SimpleLinearRegression linReg = SimpleLinearRegressionNetwork.builder()
@@ -159,20 +161,20 @@ SimpleLinearRegression linReg = SimpleLinearRegressionNetwork.builder()
                                                              .build();
 ```
 
-Model building is an iterative procedure in which estimation error is lowered with each iteration.
-Max error setting determines minimum acceptable error while learning rate setting determines the step size for a change of model's internal parameters. 
+Model building is a critical step in the overall ML workflow.  This step is an iterative process in which the estimation error is lowered with each iteration. Max error setting determines the minimum acceptable error while learning rate setting determines the step size for a change of model's internal parameters. 
 
-**Step 3.**  Display information about the trained model:
+**STEP 3.** DISPLAY TRAINED MODEL DETAILS
+Display information about the trained model:
 ```
 float slope = linReg.getSlope();
 float intercept = linReg.getIntercept();
 System.out.println("Trained Model y = " + slope + " * x + " + intercept);
 ```
-The internal formula of linear regression is straight line which has mathematical formula  y = slope * x + intercept
-The parameters determine how line is positioned, where intercept is a cut on y-axis and slope determines an angle between
-line and x-axis.  
+The internal formula of linear regression is a straight line thathas the-well-known mathematical formula  y = slope * x + intercept
+The parameters, slope and intercept  determine how the line is positioned, where intercept is a cut on y-axis and slope is the relative angle of the line and the x-axis.  
 
-**Step 4.**  Give the trained model some input and allow it to predict the outcome:
+**Step 4.**  RUN MODEL ON NEW DATA AND PREDICT RESULT
+Give the trained model some new input and allow it to predict the outcome:
 ```
 
 float someInput = 0.10483871f;        // some arbitrary input
