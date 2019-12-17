@@ -173,7 +173,7 @@ System.out.println("Trained Model y = " + slope + " * x + " + intercept);
 The internal formula of linear regression is a straight line thathas the-well-known mathematical formula  y = slope * x + intercept
 The parameters, slope and intercept  determine how the line is positioned, where intercept is a cut on y-axis and slope is the relative angle of the line and the x-axis.  
 
-**Step 4.**  RUN MODEL ON NEW DATA AND PREDICT RESULT
+**STEP 4.**  RUN MODEL ON NEW DATA AND PREDICT RESULT
 Give the trained model some new input and allow it to predict the outcome:
 ```
 
@@ -251,10 +251,20 @@ Total Training Time: 714ms
 ```
 
 ## Example 4 - Iris Flower Classification
-The Iris Flower Classification is a hello world example in machine learning  for multi class classification. 
-Multi class classification is task of assigning inputs to one of predefined categories. 
- 
+The Iris Flower Classification is a hello world example in machine learning for multi class classification. 
+Multi class classification is task of assigning input to one of several predefined categories. 
+The task for Iris flower classification is to assign flowers into one of three categories based on 4 input values which represent petal and sepal dimensions (with and height).
+For more info about the data set see [https://en.wikipedia.org/wiki/Iris_flower_data_set](https://en.wikipedia.org/wiki/Iris_flower_data_set)
+
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Iris_dataset_scatterplot.svg/1920px-Iris_dataset_scatterplot.svg.png)
+
+STEP 1.
+
+STEP 2.
+
+STEP 3.
+
+STEP 4.
 
 Then use Maven to run the example: 
 ```
