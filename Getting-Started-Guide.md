@@ -195,13 +195,13 @@ A nice picture below, from [this article by Suresh](https://medium.com/@hpsuresh
 This example will show how to train a simple neural network that performs logistic regression for 60 inputs, for classifying sonar signals in order to detect mines.
 Sonar data set contains patterns obtained by bouncing sonar signals from mines and rocks, with corresponding classification [See more about the original dataset here](https://archive.ics.uci.edu/ml/datasets/Connectionist+Bench+(Sonar,+Mines+vs.+Rocks))
 
-STEP 1. Get sonar data set from example dataset library
+**STEP 1.** Get sonar data set from example dataset library
 
 ```
         DataSet dataSet = DataSetExamples.getSonarDataSet();
 ```
 
-STEP 2. Create the logistic regressor based on the training set and parameters:
+**STEP 2.** Create the logistic regressor based on the training set and parameters:
 ```
         LogisticRegression<FeedForwardNetwork> logReg = LogisticRegressionNetwork.builder()
                                                                 .inputsNum(60)
@@ -212,13 +212,13 @@ STEP 2. Create the logistic regressor based on the training set and parameters:
                                                                 .build();
 ```
 
-STEP 3. Prepare some input for the regressor:
+**STEP 3.** Prepare some input for the regressor:
 ```
 float[] someInput = new float[]{ 0.02f,0.0371f,0.0428f,0.0207f,0.0954f,0.0986f,0.1539f,0.1601f,0.3109f,0.2111f,0.1609f,0.1582f,0.2238f,
 0.0645f,0.066f,0.2273f,0.31f,0.2999f,0.5078f,0.4797f,0.5783f,0.5071f,0.4328f,0.555f,0.6711f,0.6415f, 0.7104f,0.808f,0.6791f,0.3857f,0.1307f,0.2604f,0.5121f,0.7547f,0.8537f,0.8507f,0.6692f,0.6097f,0.4943f,          0.2744f,0.051f,0.2834f,0.2825f,0.4256f,0.2641f,0.1386f,0.1051f,0.1343f,0.0383f,0.0324f,0.0232f,0.0027f, 0.0065f,0.0159f,0.0072f,0.0167f,0.018f,0.0084f,0.009f,0.0032f};
 ```
 
-Step 4. Classify with the regressor based on the input and print the results:
+**Step 4.** Classify with the regressor based on the input and print the results:
 ```
 Map<Boolean, Float> result = logReg.classify(someInput);
 System.out.println(result);
@@ -258,13 +258,16 @@ For more info about the data set see [https://en.wikipedia.org/wiki/Iris_flower_
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Iris_dataset_scatterplot.svg/1920px-Iris_dataset_scatterplot.svg.png)
 
-STEP 1. GET DATA SET AND SPLIT INTO TRAINING AND TEST SET
+**STEP 1.** GET DATA SET AND SPLIT INTO TRAINING AND TEST SET
 ```
         // Load iris data set
         DataSet dataSet = DataSetExamples.getIrisClassificationDataSet();
         DataSet[] trainTest = DataSets.trainTestSplit(dataSet, 0.7);
 ```
-STEP 2. BUILD THE MODEL
+**STEP 2.** BUILD THE MODEL
+
+Create the multi class classifier using builder. 
+
 ```
         MultiClassClassifier<float[], String> irisClassifier = MultiClassClassifierNetwork.builder() 
                                                                 .inputsNum(4)
@@ -277,7 +280,9 @@ STEP 2. BUILD THE MODEL
                                                                 .build();
 ```
 
-STEP 3. RUN MODEL ON NEW DATA AND PREDICT RESULT
+**STEP 3.** RUN MODEL ON NEW DATA AND PREDICT RESULT
+
+Feed classifier with data about item to classify and get probabilities for possible classes:
 
 ```
         Map<String, Float> results = irisClassifier.classify(new float[] {0.1f, 0.2f, 0.3f, 0.4f});
