@@ -266,7 +266,7 @@ For more info about the data set see [https://en.wikipedia.org/wiki/Iris_flower_
 ```
 **STEP 2.** BUILD THE MODEL
 
-Create the multi class classifier using builder. 
+Create and train the multi class classifier using builder. 
 
 ```
         MultiClassClassifier<float[], String> irisClassifier = MultiClassClassifierNetwork.builder() 
@@ -296,6 +296,40 @@ Source code for this example is available at https://github.com/JavaVisRec/jsr38
 
 ## Example 5 - Handwritten Digit Recognition using the MNIST Data Set
 Like the Iris Flower Classification, this example has an even more complicated dataset which is also downloaded from another repository on runtime. In order to run this example, please checkout the examples repository as described in [Quick Start](#Quick-Start).    
+
+**STEP 1.**
+
+Download and instantiate data set. It will be downloaded to System.getProperty("java.io.tmpdir")
+
+```
+        DataSetExamples.MnistDataSet dataSet = DataSetExamples.getMnistDataSet();
+```
+
+**STEP 2.** BUILD THE MODEL
+
+Create and train image classifier using builder. 
+
+```
+        ImageClassifier<BufferedImage> classifier = NeuralNetImageClassifier.builder()
+                                                        .inputClass(BufferedImage.class)
+                                                        .imageHeight(28)
+                                                        .imageWidth(28)
+                                                        .labelsFile(dataSet.getLabelsFile())
+                                                        .trainingFile(dataSet.getTrainingFile())
+                                                        .networkArchitecture(dataSet.getNetworkArchitectureFile())
+                                                        .modelFile(new File("mnist.dnet"))
+                                                        .maxError(1.4f)
+                                                        .maxEpochs(100)
+                                                        .learningRate(0.01f)
+                                                        .build();
+```
+
+**STEP 3.** USE CLASSIFIER TO CLASSIFY IMAGE
+
+```
+        BufferedImage image = ImageIO.read(new File(input.getFile()));
+        Map<String, Float> results = classifier.classify(image);
+```
 
 Then use Maven to run the example: 
 ```
