@@ -258,12 +258,30 @@ For more info about the data set see [https://en.wikipedia.org/wiki/Iris_flower_
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Iris_dataset_scatterplot.svg/1920px-Iris_dataset_scatterplot.svg.png)
 
-STEP 1. LOAD DATA SET
-
+STEP 1. GET DATA SET AND SPLIT INTO TRAINING AND TEST SET
+```
+        // Load iris data set
+        DataSet dataSet = DataSetExamples.getIrisClassificationDataSet();
+        DataSet[] trainTest = DataSets.trainTestSplit(dataSet, 0.7);
+```
 STEP 2. BUILD THE MODEL
+```
+        MultiClassClassifier<float[], String> irisClassifier = MultiClassClassifierNetwork.builder() 
+                                                                .inputsNum(4)
+                                                                .hiddenLayers(16)                       
+                                                                .outputsNum(3)                          
+                                                                .maxEpochs(9000)
+                                                                .maxError(0.03f)
+                                                                .learningRate(0.01f)
+                                                                .trainingSet(trainTest[0])
+                                                                .build();
+```
 
 STEP 3. RUN MODEL ON NEW DATA AND PREDICT RESULT
 
+```
+        Map<String, Float> results = irisClassifier.classify(new float[] {0.1f, 0.2f, 0.3f, 0.4f});
+```
 Then use Maven to run the example: 
 ```
 mvn exec:java -Dexec.mainClass=jsr381.example.IrisFlowersClassificationExample
