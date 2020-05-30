@@ -51,12 +51,12 @@ In your pom.xml file, add the following dependencies to the `<dependencies />` s
 <dependency>
    <groupId>javax.visrec</groupId>
    <artifactId>visrec-api</artifactId>
-   <version>1.0-SNAPSHOT</version>
+   <version>1.0</version>
 </dependency>
 <dependency>
    <groupId>javax.visrec</groupId>
    <artifactId>visrec-ri</artifactId>
-   <version>1.0-SNAPSHOT</version>
+   <version>1.02</version>
 </dependency>
 ...
 ```
